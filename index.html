@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nur Nahar Fatema | Portfolio</title>
+
+<!-- Google Fonts: Sora (display), Inter (body), JetBrains Mono (code/eyebrows) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg:            #0f1320;
+    --bg-alt:        #141a2b;
+    --surface:       #1a2136;
+    --surface-2:     #202944;
+    --border:        rgba(245, 244, 240, 0.09);
+    --text:          #f5f4f0;
+    --text-muted:    #a9b0c7;
+    --accent:        #e0a94c;
+    --accent-soft:   rgba(224, 169, 76, 0.14);
+    --accent-dim:    #b98639;
+    --font-display: 'Sora', sans-serif;
+    --font-body:    'Inter', sans-serif;
+    --font-mono:    'JetBrains Mono', monospace;
+    --maxw: 1120px;
+    --radius: 14px;
+  }
+  *, *::before, *::after{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+  body{ margin:0; background: var(--bg); color: var(--text); font-family: var(--font-body); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  h1,h2,h3{ font-family: var(--font-display); line-height: 1.15; margin: 0 0 .5em 0; }
+  p{ margin: 0 0 1em 0; color: var(--text-muted); }
+  a{ color: inherit; text-decoration: none; }
+  img{ max-width: 100%; display:block; }
+  ul{ list-style:none; margin:0; padding:0; }
+  button{ font-family: inherit; cursor:pointer; }
+  section{ padding: 6.5rem 1.5rem; }
+  .wrap{ max-width: var(--maxw); margin: 0 auto; }
+  .eyebrow{ font-family: var(--font-mono); font-size: 0.85rem; color: var(--accent); letter-spacing: 0.02em; margin-bottom: 0.75rem; display: inline-block; }
+  .eyebrow::before{ content: "// "; color: var(--text-muted); }
+  .section-head{ margin-bottom: 3rem; max-width: 640px; }
+  .section-head h2{ font-size: clamp(1.7rem, 3vw, 2.3rem); }
+  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible{ outline: 2px solid var(--accent); outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce){ *{ animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; } html{ scroll-behavior: auto; } }
+
+  header{ position: fixed; top:0; left:0; right:0; z-index: 100; background: rgba(15, 19, 32, 0.78); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
+  nav.wrap{ display:flex; align-items:center; justify-content:space-between; padding: 1rem 1.5rem; }
+  .logo{ font-family: var(--font-mono); font-weight: 700; font-size: 1.05rem; color: var(--text); }
+  .logo span{ color: var(--accent); }
+  .nav-links{ display:flex; gap: 2rem; }
+  .nav-links a{ font-size: 0.95rem; font-weight: 500; color: var(--text-muted); transition: color .2s ease; position: relative; }
+  .nav-links a:hover{ color: var(--text); }
+  .nav-links a::after{ content:""; position:absolute; left:0; bottom:-6px; width:0; height:2px; background: var(--accent); transition: width .25s ease; }
+  .nav-links a:hover::after{ width:100%; }
+  .nav-toggle{ display:none; background:none; border:1px solid var(--border); border-radius:8px; width:40px; height:40px; color:var(--text); align-items:center; justify-content:center; }
+  .nav-toggle span{ display:block; width:18px; height:2px; background: var(--text); position:relative; }
+  .nav-toggle span::before, .nav-toggle span::after{ content:""; position:absolute; left:0; width:18px; height:2px; background: var(--text); }
+  .nav-toggle span::before{ top:-6px; }
+  .nav-toggle span::after{ top:6px; }
+  @media (max-width: 780px){
+    .nav-links{ position:absolute; top:100%; left:0; right:0; background: var(--bg-alt); flex-direction:column; gap:0; border-bottom: 1px solid var(--border); max-height:0; overflow:hidden; transition: max-height .3s ease; }
+    .nav-links.open{ max-height: 320px; }
+    .nav-links a{ padding: 1rem 1.5rem; display:block; border-top:1px solid var(--border); }
+    .nav-toggle{ display:flex; }
+  }
+
+  .btn{ display:inline-flex; align-items:center; gap:.5rem; padding: 0.8rem 1.5rem; border-radius: 999px; font-weight: 600; font-size: 0.95rem; border: 1px solid transparent; transition: transform .2s ease, background .2s ease, border-color .2s ease; }
+  .btn-primary{ background: var(--accent); color: #17140c; }
+  .btn-primary:hover{ background: #ecb865; transform: translateY(-2px); }
+  .btn-ghost{ border-color: var(--border); color: var(--text); }
+  .btn-ghost:hover{ border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+  #home{ padding-top: 9rem; min-height: 92vh; display:flex; align-items:center; }
+  .hero-grid{ display:grid; grid-template-columns: 1.1fr 0.9fr; gap: 3rem; align-items:center; }
+  .hero-eyebrow{ font-family: var(--font-mono); color: var(--accent); font-size: 0.95rem; margin-bottom: 1rem; }
+  .hero h1{ font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 800; }
+  .hero h1 .accent{ color: var(--accent); }
+  .hero p.lead{ font-size: 1.05rem; max-width: 480px; margin-bottom: 2rem; }
+  .hero-cta{ display:flex; gap: 1rem; flex-wrap:wrap; }
+  .hero-visual{ display:flex; flex-direction:column; align-items:center; gap: 1.75rem; }
+
+  .avatar{ width: 168px; height: 168px; border-radius: 50%; background: linear-gradient(145deg, var(--surface-2), var(--surface)); border: 2px solid var(--border); display:flex; align-items:center; justify-content:center; color: var(--text-muted); font-family: var(--font-mono); font-size: 0.8rem; text-align:center; position: relative; overflow: hidden; }
+  .avatar img{ width:100%; height:100%; object-fit: cover; border-radius: 50%; }
+  .avatar::after{ content:""; position:absolute; inset:-6px; border-radius:50%; border: 1px dashed var(--accent-dim); opacity: 0.5; pointer-events: none; }
+
+  .terminal{ width:100%; max-width: 420px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow:hidden; box-shadow: 0 20px 60px -20px rgba(0,0,0,0.6); }
+  .terminal-bar{ display:flex; align-items:center; gap:.4rem; padding: 0.7rem 0.9rem; background: var(--surface-2); border-bottom: 1px solid var(--border); }
+  .terminal-bar .dot{ width:10px; height:10px; border-radius:50%; }
+  .dot.red{ background:#e5726d; } .dot.yellow{ background:#e8c15a; } .dot.green{ background:#7ec98f; }
+  .terminal-bar .title{ margin-left: .5rem; font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted); }
+  .terminal-body{ padding: 1.1rem 1.2rem 1.4rem; font-family: var(--font-mono); font-size: 0.86rem; color: var(--text-muted); }
+  .terminal-body .prompt{ color: var(--accent); }
+  .terminal-body .out{ color: var(--text); }
+  .terminal-body .line{ margin-bottom: 0.55rem; }
+  .caret{ display:inline-block; width:8px; height:1em; background: var(--accent); vertical-align: text-bottom; margin-left:2px; animation: blink 1.1s step-end infinite; }
+  @keyframes blink{ 50%{ opacity:0; } }
+  @media (max-width: 900px){
+    .hero-grid{ grid-template-columns: 1fr; text-align:center; }
+    .hero p.lead{ margin-left:auto; margin-right:auto; }
+    .hero-cta{ justify-content:center; }
+    .hero-visual{ order:-1; }
+  }
+
+  #about{ background: var(--bg-alt); }
+  .about-grid{ display:grid; grid-template-columns: 0.9fr 1.1fr; gap: 3.5rem; }
+  .about-copy p{ font-size: 1.02rem; }
+  .about-copy .highlight{ color: var(--text); font-weight:600; }
+  .timeline{ position:relative; padding-left: 1.75rem; }
+  .timeline::before{ content:""; position:absolute; left:6px; top:6px; bottom:6px; width:1px; background: var(--border); }
+  .timeline-item{ position:relative; padding-bottom: 2rem; }
+  .timeline-item:last-child{ padding-bottom:0; }
+  .timeline-item::before{ content:""; position:absolute; left:-1.75rem; top:4px; width:12px; height:12px; border-radius:50%; background: var(--bg-alt); border: 2px solid var(--accent); }
+  .timeline-item .period{ font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent); display:block; margin-bottom:0.25rem; }
+  .timeline-item h3{ font-size: 1.15rem; margin-bottom: 0.2rem; }
+  .timeline-item .status{ display:inline-block; font-family: var(--font-mono); font-size: 0.7rem; color: var(--accent); background: var(--accent-soft); padding: 0.15rem 0.55rem; border-radius: 999px; margin-left: 0.5rem; vertical-align: middle; }
+  @media (max-width: 860px){ .about-grid{ grid-template-columns: 1fr; } }
+
+  .skills-grid{ display:grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1.1rem; }
+  .skill-card{ background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.4rem 1.2rem; transition: transform .2s ease, border-color .2s ease, background .2s ease; }
+  .skill-card:hover{ transform: translateY(-4px); border-color: var(--accent-dim); background: var(--surface-2); }
+  .skill-icon{ width:38px; height:38px; display:flex; align-items:center; justify-content:center; border-radius: 9px; background: var(--accent-soft); color: var(--accent); margin-bottom: 0.9rem; }
+  .skill-icon svg{ width:20px; height:20px; }
+  .skill-card h3{ font-size: 1rem; margin-bottom: 0.25rem; }
+  .skill-card p{ font-size: 0.85rem; margin:0; }
+
+  #projects{ background: var(--bg-alt); }
+  .projects-grid{ display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+  .project-card{ background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow:hidden; display:flex; flex-direction:column; transition: transform .2s ease, border-color .2s ease; }
+  .project-card:hover{ transform: translateY(-4px); border-color: var(--accent-dim); }
+  .project-thumb{ height: 150px; background: repeating-linear-gradient(135deg, var(--surface-2) 0 10px, var(--surface) 10px 20px); display:flex; align-items:center; justify-content:center; color: var(--text-muted); font-family: var(--font-mono); font-size: 0.8rem; border-bottom: 1px solid var(--border); }
+  .project-body{ padding: 1.3rem 1.3rem 1.5rem; display:flex; flex-direction:column; gap:0.8rem; flex:1; }
+  .project-body .filename{ font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent); }
+  .project-body h3{ font-size: 1.1rem; margin:0; }
+  .project-body p{ font-size: 0.9rem; margin:0; flex:1; }
+  .tags{ display:flex; flex-wrap:wrap; gap: 0.4rem; }
+  .tag{ font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted); border: 1px solid var(--border); padding: 0.2rem 0.55rem; border-radius: 999px; }
+  .project-links{ display:flex; gap: 1rem; margin-top: 0.4rem; }
+  .project-links a{ font-size: 0.85rem; font-weight:600; color: var(--accent); display:inline-flex; align-items:center; gap:0.3rem; }
+  .project-links a:hover{ text-decoration: underline; }
+
+  .contact-grid{ display:grid; grid-template-columns: 1.1fr 0.9fr; gap: 3rem; }
+  .field{ margin-bottom: 1.1rem; }
+  .field label{ display:block; font-size: 0.85rem; margin-bottom: 0.4rem; color: var(--text-muted); }
+  .field input, .field textarea{ width:100%; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 0.75rem 0.9rem; color: var(--text); font-family: var(--font-body); font-size: 0.95rem; }
+  .field input:focus, .field textarea:focus{ outline: none; border-color: var(--accent); }
+  .field textarea{ resize: vertical; min-height: 120px; }
+  .contact-side{ background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 2rem; display:flex; flex-direction:column; gap: 1.5rem; height: fit-content; }
+  .contact-side p{ margin:0; font-size: 0.92rem; }
+  .socials{ display:flex; gap: 0.8rem; }
+  .social-icon{ width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--border); display:flex; align-items:center; justify-content:center; color: var(--text-muted); transition: border-color .2s ease, color .2s ease, transform .2s ease; }
+  .social-icon:hover{ border-color: var(--accent); color: var(--accent); transform: translateY(-3px); }
+  .social-icon svg{ width:18px; height:18px; }
+  @media (max-width: 860px){ .contact-grid{ grid-template-columns: 1fr; } }
+
+  footer{ padding: 2rem 1.5rem; text-align:center; border-top: 1px solid var(--border); }
+  footer p{ font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted); margin:0; }
+</style>
+</head>
+<body>
+
+  <header>
+    <nav class="wrap">
+      <a href="#home" class="logo">&lt;Nur<span>Fatema</span>/&gt;</a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span>
+      </button>
+    </nav>
+  </header>
+
+  <section id="home">
+    <div class="wrap hero-grid hero">
+      <div>
+        <span class="hero-eyebrow">$ whoami</span>
+        <h1>Hi, I'm <span class="accent">Nur Nahar Fatema</span> — <br>CSE Undergraduate &amp; Developer.</h1>
+        <p class="lead">
+          I build clean, practical software — from small Python games to
+          full websites — and I'm currently pursuing my BSc in Computer
+          Science &amp; Engineering. This page is a quick look at my
+          background, skills, and projects.
+        </p>
+        <div class="hero-cta">
+          <a href="#projects" class="btn btn-primary">View Projects</a>
+          <a href="#contact" class="btn btn-ghost">Get in Touch</a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <!-- Profile picture: place a file named profile.jpg in the same
+             folder as this HTML file, or replace the src below -->
+        <div class="avatar"><img src="IMG-20221218-WA0004.jpg" alt="Profile Photo"></div>
+
+        <div class="terminal">
+          <div class="terminal-bar">
+            <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+            <span class="title">intro.py</span>
+          </div>
+          <div class="terminal-body">
+            <div class="line"><span class="prompt">&gt;&gt;&gt;</span> print(role)</div>
+            <div class="line out">"CSE Student · Aspiring Software Developer"</div>
+            <div class="line"><span class="prompt">&gt;&gt;&gt;</span> print(currently_learning)</div>
+            <div class="line out">["Python", "OOP", "Data Analysis"]<span class="caret"></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap about-grid">
+      <div>
+        <span class="eyebrow">about</span>
+        <h2 class="section-head" style="margin-bottom:1.25rem;">A little about me</h2>
+        <div class="about-copy">
+          <p>
+            I'm a <span class="highlight">Computer Science &amp; Engineering</span>
+            undergraduate with a strong interest in software development,
+            problem-solving, and building things that work reliably. I enjoy
+            learning by building — whether that's a small command-line game
+            or a functional website.
+          </p>
+          <p>
+            Outside of coursework, I like exploring
+            <span class="highlight">data analysis</span> and
+            <span class="highlight">web development</span>, and I'm always
+            looking for practical projects to sharpen my skills.
+          </p>
+        </div>
+      </div>
+
+      <div>
+        <span class="eyebrow">education</span>
+        <h2 class="section-head" style="margin-bottom:1.75rem;">Academic background</h2>
+        <div class="timeline">
+          <div class="timeline-item">
+            <span class="period">2022 — Present</span>
+            <h3>BSc in Computer Science &amp; Engineering <span class="status">Ongoing</span></h3>
+            <p>University of Information Technology and Sciences</p>
+          </div>
+          <div class="timeline-item">
+            <span class="period">2020 — 2022</span>
+            <h3>Higher Secondary Certificate (HSC)</h3>
+            <p>DCGPSC · Science Group</p>
+          </div>
+          <div class="timeline-item">
+            <span class="period">2018 — 2020</span>
+            <h3>Secondary School Certificate (SSC)</h3>
+            <p>DCGPSC · Science Group</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">skills</span>
+        <h2>Tools &amp; technologies I work with</h2>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill-card">
+          <div class="skill-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a5 5 0 0 0-5 5v2H5a2 2 0 0 0-2 2v3a5 5 0 0 0 5 5h1v-2H8a3 3 0 0 1-3-3v-3a0 0 0 0 1 0 0h3V7a3 3 0 0 1 6 0v2"/><circle cx="9" cy="6" r="1"/><path d="M12 22a5 5 0 0 0 5-5v-2h2a2 2 0 0 0 2-2v-3a5 5 0 0 0-5-5h-1v2h1a3 3 0 0 1 3 3v3a0 0 0 0 1 0 0h-3v3a3 3 0 0 1-6 0v-2"/><circle cx="15" cy="18" r="1"/></svg>
+          </div>
+          <h3>Python</h3>
+          <p>Core language for scripting, logic, and small applications.</p>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/></svg>
+          </div>
+          <h3>OOP</h3>
+          <p>Object-Oriented Programming principles and design patterns.</p>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l2 6 4-16 2 10h6"/></svg>
+          </div>
+          <h3>Data Analysis</h3>
+          <p>Working with datasets to find patterns and insights.</p>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 9h18M3 15h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+          </div>
+          <h3>WordPress</h3>
+          <p>Building and customizing websites on WordPress.</p>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 3l1.5 17L12 22l6.5-2L20 3H4z"/><path d="M8 8h8l-.5 6-3.5 1-3.5-1L8.3 12"/></svg>
+          </div>
+          <h3>HTML</h3>
+          <p>Structuring content for the web semantically.</p>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 3l1.5 17L12 22l6.5-2L20 3H4z"/><path d="M8 12h8l-.6 6-3.4 1-3.4-1L8.3 15"/></svg>
+          </div>
+          <h3>CSS</h3>
+          <p>Styling responsive, modern-looking interfaces.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">projects</span>
+        <h2>Things I've built</h2>
+      </div>
+
+      <div class="projects-grid">
+        <div class="project-card">
+          <div class="project-thumb">preview / screenshot</div>
+          <div class="project-body">
+            <span class="filename">hangman.py</span>
+            <h3>Python Hangman Game</h3>
+            <p>A command-line word-guessing game built with Python, featuring
+              randomized word selection and win/lose logic using OOP concepts.</p>
+            <div class="tags">
+              <span class="tag">Python</span><span class="tag">OOP</span><span class="tag">CLI</span>
+            </div>
+            <div class="project-links">
+              <a href="#">Source Code →</a>
+              <a href="#">Demo →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-thumb">preview / screenshot</div>
+          <div class="project-body">
+            <span class="filename">portfolio-site/</span>
+            <h3>Personal Portfolio Website</h3>
+            <p>A responsive personal website (this one!) built with plain
+              HTML and CSS to showcase my background and projects.</p>
+            <div class="tags">
+              <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Responsive</span>
+            </div>
+            <div class="project-links">
+              <a href="#">Source Code →</a>
+              <a href="#">Live Site →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-thumb">preview / screenshot</div>
+          <div class="project-body">
+            <span class="filename">wp-business-site/</span>
+            <h3>WordPress Business Website</h3>
+            <p>A custom WordPress site built for a small business, including
+              a themed layout, pages, and basic contact functionality.</p>
+            <div class="tags">
+              <span class="tag">WordPress</span><span class="tag">CSS</span>
+            </div>
+            <div class="project-links">
+              <a href="#">Case Study →</a>
+              <a href="#">Live Site →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-thumb">preview / screenshot</div>
+          <div class="project-body">
+            <span class="filename">data-explorer.ipynb</span>
+            <h3>Dataset Exploration Project</h3>
+            <p>An exploratory data analysis project using Python to clean,
+              visualize, and draw insights from a public dataset.</p>
+            <div class="tags">
+              <span class="tag">Python</span><span class="tag">Data Analysis</span>
+            </div>
+            <div class="project-links">
+              <a href="#">Source Code →</a>
+              <a href="#">Write-up →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">contact</span>
+        <h2>Let's get in touch</h2>
+      </div>
+
+      <div class="contact-grid">
+        <form onsubmit="return handleSubmit(event)">
+          <div class="field">
+            <label for="name">Your Name</label>
+            <input type="text" id="name" name="name" placeholder="Enter your name" required>
+          </div>
+          <div class="field">
+            <label for="email">Your Email</label>
+            <input type="email" id="email" name="email" placeholder="Enter your email" required>
+          </div>
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" placeholder="Write your message here..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Send Message</button>
+        </form>
+
+        <div class="contact-side">
+          <div>
+            <h3 style="margin-bottom:.4rem; font-size:1.1rem;">Direct Contact</h3>
+            <p>nurfatema438@gmail.com</p>
+          </div>
+          <div>
+            <h3 style="margin-bottom:.8rem; font-size:1.1rem;">Find me on</h3>
+            <div class="socials">
+              <a href="#" class="social-icon" aria-label="GitHub">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.5c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.35 4.68-4.58 4.93.36.31.68.92.68 1.85v2.74c0 .26.18.58.69.48A10 10 0 0 0 12 2z"/></svg>
+              </a>
+              <a href="#" class="social-icon" aria-label="LinkedIn">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5A2.5 2.5 0 1 1 5 8.5a2.5 2.5 0 0 1-.02-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.5 4.78 5.76V21h-4v-5.5c0-1.3-.02-3-1.85-3-1.86 0-2.14 1.4-2.14 2.9V21H9z"/></svg>
+              </a>
+              <a href="#" class="social-icon" aria-label="Email">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+              </a>
+              <a href="#" class="social-icon" aria-label="Facebook">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-8h2.7l.4-3.2h-3.1V7.7c0-.93.26-1.56 1.6-1.56h1.7V3.3C15.9 3.15 15 3 13.9 3c-2.3 0-3.9 1.4-3.9 4v2.8H7.3V13H10v8h3.5z"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; <span id="year"></span> Nur Nahar Fatema — Built with HTML &amp; CSS.</p>
+  </footer>
+
+  <script>
+    const navToggle = document.getElementById('navToggle');
+    const navLinks = document.getElementById('navLinks');
+    navToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded', isOpen);
+    });
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => navLinks.classList.remove('open'));
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function handleSubmit(e){
+      e.preventDefault();
+      alert('Thanks for reaching out! (Connect this form to a backend or service like Formspree to receive messages.)');
+      e.target.reset();
+      return false;
+    }
+  </script>
+
+</body>
+</html>
